@@ -1,0 +1,1375 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IRIS OHYAMA Vietnam Prototype</title>
+    <style>
+      :root {
+        --bg: #ebe6de;
+        --surface: #fcfaf7;
+        --surface-2: #f7f3ee;
+        --surface-3: #f1e8de;
+        --text: #171717;
+        --muted: #66615b;
+        --line: rgba(17, 24, 39, 0.08);
+        --accent: #9b1c1c;
+        --accent-soft: #f3ebe4;
+        --shadow: 0 28px 90px rgba(17, 24, 39, 0.07);
+        --radius-xl: 32px;
+        --radius-lg: 26px;
+        --radius-md: 22px;
+        --container: 1240px;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      img { display: block; max-width: 100%; }
+      button, input, textarea, select {
+        font: inherit;
+      }
+
+      .page-shell {
+        min-height: 100vh;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(247, 243, 238, 0.92);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .site-header__inner,
+      .container {
+        width: min(var(--container), calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      .site-header__inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 16px 0;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        text-align: left;
+      }
+
+      .brand img {
+        width: 36px;
+        height: 36px;
+      }
+
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        font-weight: 600;
+        color: var(--accent);
+      }
+
+      .caption-muted {
+        font-size: 12px;
+        color: #7a746e;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+
+      .nav-link {
+        border: none;
+        background: transparent;
+        padding: 0 0 4px;
+        font-size: 14px;
+        color: #69645e;
+        border-bottom: 1px solid transparent;
+        cursor: pointer;
+      }
+
+      .nav-link.is-active {
+        color: var(--text);
+        border-color: var(--accent);
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .pill {
+        border: 1px solid var(--line);
+        background: white;
+        border-radius: 999px;
+        padding: 10px 16px;
+        font-size: 12px;
+        color: #615c57;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        padding: 13px 20px;
+        font-size: 14px;
+        line-height: 1;
+        cursor: pointer;
+        transition: 0.2s ease;
+        text-decoration: none;
+      }
+
+      .btn:hover { transform: translateY(-1px); }
+      .btn--dark { background: #161616; color: white; }
+      .btn--light { background: white; color: var(--text); border-color: var(--line); }
+      .btn--ghost { background: transparent; color: var(--text); border-color: var(--line); }
+
+      .main-frame {
+        width: min(1440px, calc(100% - 32px));
+        margin: 0 auto;
+        background: var(--surface);
+        box-shadow: var(--shadow);
+      }
+
+      .section {
+        padding: 72px 0;
+      }
+
+      .section--split,
+      .grid-2,
+      .grid-3,
+      .grid-4 {
+        display: grid;
+        gap: 24px;
+      }
+
+      .section--split {
+        grid-template-columns: 0.94fr 1.06fr;
+        align-items: center;
+      }
+
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+      .hero {
+        background: var(--surface-2);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .hero h1,
+      .page-title,
+      .section-title {
+        margin: 0;
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        color: #121212;
+      }
+
+      .hero h1 {
+        margin-top: 18px;
+        font-size: clamp(42px, 6vw, 72px);
+        line-height: 1.02;
+      }
+
+      .section-title {
+        font-size: clamp(32px, 4vw, 56px);
+        line-height: 1.08;
+      }
+
+      .page-title {
+        font-size: clamp(36px, 5vw, 68px);
+        line-height: 1.05;
+      }
+
+      .lead,
+      .body-copy {
+        color: var(--muted);
+        line-height: 1.9;
+      }
+
+      .lead { font-size: 18px; max-width: 720px; }
+      .body-copy { font-size: 15px; }
+
+      .stack { display: flex; flex-direction: column; gap: 18px; }
+      .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+
+      .hero-visual {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 16px;
+      }
+
+      .panel,
+      .image-card,
+      .info-card,
+      .channel-card,
+      .quote-card {
+        border: 1px solid var(--line);
+        border-radius: var(--radius-xl);
+        background: white;
+      }
+
+      .image-card {
+        overflow: hidden;
+        padding: 12px;
+      }
+
+      .image-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: calc(var(--radius-xl) - 8px);
+      }
+
+      .hero-main-image { height: 520px; }
+      .hero-side-image { height: 220px; }
+
+      .soft-tile {
+        padding: 16px;
+        border-radius: var(--radius-xl);
+        background: var(--surface-3);
+        border: 1px solid var(--line);
+      }
+
+      .soft-tile--copy {
+        padding: 24px;
+        background: white;
+      }
+
+      .mini-columns {
+        display: grid;
+        gap: 20px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin-top: 24px;
+        max-width: 760px;
+      }
+
+      .mini-columns > div {
+        border-top: 1px solid var(--line);
+        padding-top: 16px;
+      }
+
+      .mini-columns strong {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .mini-columns span {
+        display: block;
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 24px;
+        margin-bottom: 34px;
+      }
+
+      .chip-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .chip {
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: white;
+        padding: 10px 16px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .chip.is-active {
+        background: #161616;
+        color: white;
+        border-color: #161616;
+      }
+
+      .product-card {
+        background: transparent;
+        border: none;
+        text-align: left;
+        padding: 0;
+        cursor: pointer;
+      }
+
+      .product-card__frame {
+        padding: 16px;
+        border-radius: 30px;
+        border: 1px solid var(--line);
+        background: #f3ede6;
+        transition: 0.25s ease;
+      }
+
+      .product-card:hover .product-card__frame {
+        transform: translateY(-2px);
+        box-shadow: 0 20px 50px rgba(17, 24, 39, 0.06);
+      }
+
+      .product-card__image {
+        aspect-ratio: 4 / 4.5;
+        border-radius: 22px;
+        overflow: hidden;
+        background: white;
+      }
+
+      .product-card__image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: 0.4s ease;
+      }
+
+      .product-card:hover img { transform: scale(1.03); }
+
+      .product-card__meta {
+        padding: 18px 4px 0;
+      }
+
+      .product-card__meta h3 {
+        margin: 8px 0 0;
+        font-size: 24px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+      }
+
+      .product-card__meta p {
+        margin: 12px 0 0;
+      }
+
+      .link-arrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 16px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .feature-highlight {
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        background: white;
+      }
+
+      .feature-bullets {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-top: 24px;
+      }
+
+      .feature-bullets div {
+        display: flex;
+        gap: 10px;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.8;
+      }
+
+      .feature-bullets i {
+        width: 7px;
+        height: 7px;
+        margin-top: 11px;
+        border-radius: 999px;
+        background: var(--accent);
+        display: inline-block;
+        flex: 0 0 auto;
+      }
+
+      .about-grid {
+        display: grid;
+        gap: 28px;
+        grid-template-columns: 0.92fr 1.08fr;
+      }
+
+      .copy-columns {
+        display: grid;
+        gap: 28px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .service-grid {
+        display: grid;
+        gap: 34px;
+        grid-template-columns: 0.9fr 1.1fr;
+        align-items: start;
+      }
+
+      .service-list {
+        border-top: 1px solid var(--line);
+      }
+
+      .service-row {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 20px;
+        padding: 22px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .service-row strong {
+        font-size: 20px;
+        font-weight: 500;
+      }
+
+      .three-col-list {
+        display: grid;
+        gap: 30px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .three-col-list h3 {
+        margin: 12px 0 0;
+        font-size: 30px;
+        font-weight: 500;
+      }
+
+      .simple-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 18px;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.8;
+      }
+
+      .page-block { display: none; }
+      .page-block.is-active { display: block; }
+
+      .breadcrumbs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .breadcrumbs button {
+        border: none;
+        padding: 0;
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+      }
+
+      .product-layout {
+        display: grid;
+        gap: 34px;
+        grid-template-columns: 1.02fr 0.98fr;
+        align-items: start;
+      }
+
+      .detail-gallery {
+        display: grid;
+        gap: 16px;
+      }
+
+      .detail-main {
+        padding: 16px;
+        border-radius: 30px;
+        border: 1px solid var(--line);
+        background: #f3ede6;
+      }
+
+      .detail-main img {
+        width: 100%;
+        height: 620px;
+        border-radius: 24px;
+        object-fit: cover;
+      }
+
+      .detail-subgrid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .detail-info {
+        position: sticky;
+        top: 92px;
+      }
+
+      .sub-panel {
+        border-radius: 24px;
+        border: 1px solid var(--line);
+        background: white;
+        padding: 16px;
+      }
+
+      .sub-panel img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        border-radius: 18px;
+      }
+
+      .detail-headline {
+        margin: 12px 0 0;
+        font-size: clamp(36px, 4vw, 58px);
+        line-height: 1.04;
+        font-weight: 500;
+      }
+
+      .detail-section {
+        border-top: 1px solid var(--line);
+        margin-top: 34px;
+        padding-top: 26px;
+      }
+
+      .spec-table {
+        overflow: hidden;
+        border-radius: 24px;
+        border: 1px solid var(--line);
+        background: white;
+      }
+
+      .spec-row {
+        display: grid;
+        grid-template-columns: 140px 1fr;
+        gap: 16px;
+        padding: 16px 18px;
+        border-bottom: 1px solid var(--line);
+        font-size: 14px;
+      }
+
+      .spec-row:last-child { border-bottom: none; }
+      .spec-row .label { color: var(--muted); }
+
+      .channel-grid {
+        display: grid;
+        gap: 20px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .channel-card {
+        padding: 24px;
+        box-shadow: 0 18px 40px rgba(17, 24, 39, 0.04);
+      }
+
+      .channel-card h3 {
+        margin: 14px 0 0;
+        font-size: 28px;
+        font-weight: 500;
+      }
+
+      .channel-card .subtitle {
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .channel-card p {
+        margin-top: 18px;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.9;
+      }
+
+      .reseller-grid {
+        display: grid;
+        gap: 34px;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        margin-top: 64px;
+      }
+
+      .note-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        margin-top: 22px;
+      }
+
+      .note-stack div {
+        border-top: 1px solid var(--line);
+        padding-top: 16px;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.9;
+      }
+
+      .form-grid {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: 0.88fr 1.12fr;
+      }
+
+      .form-card {
+        border-radius: 32px;
+        border: 1px solid var(--line);
+        background: white;
+        padding: 26px;
+      }
+
+      .field-grid {
+        display: grid;
+        gap: 14px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .field,
+      .textarea,
+      .select {
+        width: 100%;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: #faf8f5;
+        padding: 14px 18px;
+        font-size: 14px;
+        color: var(--text);
+        outline: none;
+      }
+
+      .textarea {
+        min-height: 150px;
+        border-radius: 26px;
+        resize: vertical;
+      }
+
+      .field-grid .wide { grid-column: 1 / -1; }
+
+      footer {
+        border-top: 1px solid var(--line);
+        background: var(--surface);
+      }
+
+      .footer-grid {
+        display: grid;
+        gap: 24px;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        padding: 40px 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .footer-grid strong {
+        display: block;
+        margin-bottom: 12px;
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .footer-brand img { width: 32px; height: 32px; }
+      .muted-links button {
+        display: block;
+        margin: 8px 0 0;
+        border: none;
+        background: transparent;
+        color: inherit;
+        padding: 0;
+        cursor: pointer;
+        text-align: left;
+      }
+
+      @media (max-width: 1080px) {
+        .section--split,
+        .about-grid,
+        .service-grid,
+        .product-layout,
+        .reseller-grid,
+        .form-grid,
+        .grid-4,
+        .channel-grid,
+        .three-col-list {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-visual,
+        .grid-3,
+        .footer-grid,
+        .copy-columns,
+        .detail-subgrid,
+        .mini-columns {
+          grid-template-columns: 1fr;
+        }
+
+        .grid-2,
+        .field-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .detail-info {
+          position: static;
+        }
+
+        .service-row,
+        .spec-row {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 840px) {
+        .site-header__inner {
+          flex-wrap: wrap;
+        }
+
+        .nav-links {
+          order: 3;
+          width: 100%;
+          justify-content: space-between;
+          gap: 12px;
+        }
+
+        .header-actions {
+          margin-left: auto;
+        }
+
+        .main-frame,
+        .site-header__inner,
+        .container {
+          width: min(var(--container), calc(100% - 18px));
+        }
+
+        .hero-main-image { height: 320px; }
+        .hero-side-image { height: 180px; }
+        .detail-main img { height: 360px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <div class="site-header__inner">
+          <button class="brand" data-page-target="home">
+            <img src="assets/logo.png" alt="IRIS OHYAMA logo" />
+            <span>
+              <span class="eyebrow">IRIS OHYAMA</span>
+              <span class="caption-muted">Vietnam website art direction</span>
+            </span>
+          </button>
+
+          <nav class="nav-links">
+            <button class="nav-link is-active" data-page-target="home">Homepage</button>
+            <button class="nav-link" data-page-target="product">Product Detail</button>
+            <button class="nav-link" data-page-target="where">Where to Buy</button>
+          </nav>
+
+          <div class="header-actions">
+            <span class="pill">VI / EN</span>
+            <button class="btn btn--ghost" data-page-target="contact">B2B Inquiry</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-frame">
+        <section id="page-home" class="page-block is-active">
+          <section class="hero section">
+            <div class="container section--split">
+              <div class="stack">
+                <div class="eyebrow">Official Vietnam brand & product site</div>
+                <h1>Quiet, product-led, and closer to Japanese premium minimalism.</h1>
+                <p class="lead">
+                  The homepage is positioned as a refined digital showroom: soft editorial composition,
+                  restrained color use, stronger whitespace, and clear pathways for catalogue browsing,
+                  marketplace redirect, and business inquiry.
+                </p>
+                <div class="actions">
+                  <a class="btn btn--dark" href="#catalogue">View Catalogue</a>
+                  <button class="btn btn--light" data-page-target="where">Where to Buy</button>
+                </div>
+                <div class="mini-columns">
+                  <div><strong>Marketplace-ready</strong><span>B2C redirect without heavy ecommerce overhead</span></div>
+                  <div><strong>B2B-capable</strong><span>Trade inquiry flow with local contact routing</span></div>
+                  <div><strong>Brand-safe</strong><span>Japan-rooted tone with local market clarity</span></div>
+                </div>
+              </div>
+
+              <div class="hero-visual">
+                <div class="image-card hero-main-image">
+                  <img src="assets/hero-home.jpg" alt="IRIS OHYAMA lifestyle visual" />
+                </div>
+                <div class="grid-2" style="grid-template-columns: 1fr; gap: 16px;">
+                  <div class="soft-tile">
+                    <img class="hero-side-image" src="assets/lifestyle-circulator.jpg" alt="IRIS circulator lifestyle" style="border-radius: 22px; width:100%; object-fit: cover;" />
+                    <div class="eyebrow" style="margin-top:16px;">Featured use scene</div>
+                    <div style="margin-top:10px; font-size: 26px; line-height:1.2; font-weight:500;">Compact comfort for work and living</div>
+                  </div>
+                  <div class="soft-tile soft-tile--copy">
+                    <div class="eyebrow">Art direction notes</div>
+                    <div class="simple-list">
+                      <div>Less saturated color blocking</div>
+                      <div>Sharper spacing and quieter navigation</div>
+                      <div>More product image weight, less UI chrome</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="catalogue">
+            <div class="container">
+              <div class="section-head">
+                <div>
+                  <div class="eyebrow">Product catalogue</div>
+                  <h2 class="section-title" style="margin-top:12px; max-width: 780px;">A lighter grid with more breathing room.</h2>
+                </div>
+                <div class="chip-row">
+                  <span class="chip is-active">All</span>
+                  <span class="chip">Home Appliance</span>
+                  <span class="chip">Kitchen</span>
+                  <span class="chip">Healthcare</span>
+                  <span class="chip">Storage</span>
+                </div>
+              </div>
+
+              <div class="grid-4">
+                <button class="product-card" data-product="pmms-dc220">
+                  <div class="product-card__frame">
+                    <div class="product-card__image"><img src="assets/product-air-purifier.jpg" alt="Air Purifier PMMS-DC220" /></div>
+                  </div>
+                  <div class="product-card__meta">
+                    <div class="eyebrow">Healthcare</div>
+                    <h3>Air Purifier PMMS-DC220</h3>
+                    <p class="body-copy">Air-care product for cleaner indoor environments at home, clinics, and small offices.</p>
+                    <div class="link-arrow">View product <span>↗</span></div>
+                  </div>
+                </button>
+
+                <button class="product-card" data-product="pc-ma3">
+                  <div class="product-card__frame">
+                    <div class="product-card__image"><img src="assets/product-pressure-cooker.jpg" alt="Pressure Cooker PC-MA3" /></div>
+                  </div>
+                  <div class="product-card__meta">
+                    <div class="eyebrow">Kitchen</div>
+                    <h3>Pressure Cooker PC-MA3</h3>
+                    <p class="body-copy">Compact Japanese-style pressure cooker for modern family kitchens.</p>
+                    <div class="link-arrow">View product <span>↗</span></div>
+                  </div>
+                </button>
+
+                <button class="product-card" data-product="circulator">
+                  <div class="product-card__frame">
+                    <div class="product-card__image"><img src="assets/product-circulator.jpg" alt="Circulator DC Silent" /></div>
+                  </div>
+                  <div class="product-card__meta">
+                    <div class="eyebrow">Home Appliance</div>
+                    <h3>Circulator DC Silent</h3>
+                    <p class="body-copy">Quiet, compact airflow solution for bedrooms, desks, and office corners.</p>
+                    <div class="link-arrow">View product <span>↗</span></div>
+                  </div>
+                </button>
+
+                <button class="product-card" data-product="storage">
+                  <div class="product-card__frame">
+                    <div class="product-card__image"><img src="assets/product-storage.png" alt="CB BOX CX-3F" /></div>
+                  </div>
+                  <div class="product-card__meta">
+                    <div class="eyebrow">Storage</div>
+                    <h3>CB BOX CX-3F</h3>
+                    <p class="body-copy">Simple modular storage system aligned with IRIS OHYAMA's practical living concept.</p>
+                    <div class="link-arrow">View product <span>↗</span></div>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="section feature-highlight">
+            <div class="container section--split">
+              <div class="image-card" style="background:#efe5dc; padding:16px;">
+                <img src="assets/product-air-purifier.jpg" alt="Featured air care image" style="height:560px;" />
+              </div>
+              <div class="stack">
+                <div class="eyebrow">Featured story</div>
+                <h2 class="section-title">A homepage highlight should feel closer to editorial retail than corporate presentation.</h2>
+                <p class="body-copy">
+                  This module is designed for launch products, seasonal priorities, and categories that need stronger visual explanation.
+                  It works especially well for air care, storage, and kitchen products where one image can anchor the section.
+                </p>
+                <div class="feature-bullets">
+                  <div><i></i><span>One hero image, one key headline, one clear action</span></div>
+                  <div><i></i><span>Supports either marketplace redirect or product-detail entry</span></div>
+                  <div><i></i><span>Feels premium without becoming decorative</span></div>
+                </div>
+                <div class="actions">
+                  <button class="btn btn--dark" data-product="pmms-dc220">Open product detail</button>
+                  <button class="btn btn--light" data-page-target="where">See buying channels</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="container about-grid">
+              <div>
+                <div class="eyebrow">About the brand</div>
+                <h2 class="section-title" style="margin-top:12px;">Japan-rooted credibility, localized with less noise.</h2>
+              </div>
+              <div class="copy-columns body-copy">
+                <div>
+                  The homepage should communicate trust through composition, product depth, and clarity rather than through dense corporate copy blocks. The tone is intentionally calmer and more exact.
+                </div>
+                <div>
+                  For Vietnam, the ideal balance sits between the corporate authority of the Japan site and the market-entry simplicity of the Thailand site.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" style="border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:white;">
+            <div class="container service-grid">
+              <div class="stack">
+                <div class="eyebrow">Corporate service</div>
+                <h2 class="section-title">B2B stays visible, but the styling remains disciplined and understated.</h2>
+                <p class="body-copy">This section presents business relevance without falling back into dashboard-style UI. It should feel like a premium service narrative with clear pathways into inquiry.</p>
+                <div class="image-card" style="background:#efe5dc; padding:16px;">
+                  <img src="assets/hero-led.jpg" alt="IRIS corporate solutions visual" style="height:380px;" />
+                </div>
+              </div>
+              <div>
+                <div class="service-list body-copy">
+                  <div class="service-row"><strong>Hospitality & serviced apartments</strong><span>Room appliances, air-care products, and daily-use solutions for guest experience and operational consistency.</span></div>
+                  <div class="service-row"><strong>Corporate office</strong><span>Air, storage, lighting, and daily utility products for healthier and more efficient work environments.</span></div>
+                  <div class="service-row"><strong>Healthcare & care spaces</strong><span>Selective categories that benefit from trust-heavy product presentation and clear local inquiry handling.</span></div>
+                  <div class="service-row"><strong>Retail & distribution</strong><span>Catalog request, wholesale inquiry, and local contact structure for channel partners and trade buyers.</span></div>
+                </div>
+                <div class="actions" style="margin-top:24px;">
+                  <button class="btn btn--dark" data-page-target="contact">Request corporate catalogue</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="container three-col-list">
+              <div>
+                <div class="eyebrow">Where to buy</div>
+                <h3>Consumer routes</h3>
+                <div class="simple-list">
+                  <div>Official Shopee Mall</div>
+                  <div>TikTok Shop</div>
+                  <div>Authorized resellers</div>
+                </div>
+                <button class="btn" style="padding-left:0; background:transparent;" data-page-target="where">Open Where to Buy page ↗</button>
+              </div>
+              <div>
+                <div class="eyebrow">Support</div>
+                <h3>After-sales trust</h3>
+                <div class="simple-list">
+                  <div>Warranty Policy</div>
+                  <div>Manual Library</div>
+                  <div>FAQ</div>
+                  <div>Contact Support</div>
+                </div>
+              </div>
+              <div>
+                <div class="eyebrow">Page system</div>
+                <h3>Homepage, product, and channel page.</h3>
+                <div class="simple-list">
+                  <div>Homepage sets brand tone and catalogue entry.</div>
+                  <div>Product detail handles trust, specs, and action choices.</div>
+                  <div>Where to Buy gives cleaner channel logic for Vietnam.</div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section id="page-product" class="page-block">
+          <section class="section">
+            <div class="container">
+              <div class="breadcrumbs">
+                <button data-page-target="home">Homepage</button>
+                <span>/</span>
+                <span id="crumb-category">Healthcare</span>
+                <span>/</span>
+                <span id="crumb-name" style="color:var(--text);">Air Purifier PMMS-DC220</span>
+              </div>
+
+              <div class="product-layout" style="margin-top:28px;">
+                <div class="detail-gallery">
+                  <div class="detail-main">
+                    <img id="product-main-image" src="assets/product-air-purifier.jpg" alt="Product main image" />
+                  </div>
+                  <div class="detail-subgrid">
+                    <div class="sub-panel">
+                      <img id="product-secondary-image" src="assets/hero-home.jpg" alt="Product secondary image" />
+                    </div>
+                    <div class="sub-panel body-copy">
+                      <div class="eyebrow">Design principle</div>
+                      <div style="margin-top:16px;">Product detail pages should remain quiet, precise, and image-led. The layout prioritizes product confidence over ecommerce clutter.</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="detail-info">
+                  <div class="eyebrow" id="product-category">Healthcare</div>
+                  <h1 class="detail-headline" id="product-name">Air Purifier PMMS-DC220</h1>
+                  <div style="margin-top:10px; font-size:14px; color:var(--muted);" id="product-note">Catalogue-first product page</div>
+                  <p class="body-copy" style="margin-top:20px;" id="product-description">
+                    A quiet, spec-led product detail experience built to support both consumer trust and business inquiry. This page direction uses cleaner spacing, more restrained typography, and a layout that lets product imagery and key information carry the experience.
+                  </p>
+
+                  <div class="actions" style="margin-top:26px;">
+                    <button class="btn btn--dark">Buy on Shopee</button>
+                    <button class="btn btn--light" data-page-target="where">Where to Buy</button>
+                    <button class="btn btn--light" data-page-target="contact">Request quotation</button>
+                  </div>
+
+                  <div class="detail-section">
+                    <div class="eyebrow">Highlights</div>
+                    <div class="feature-bullets" id="product-features"></div>
+                  </div>
+
+                  <div class="detail-section">
+                    <div class="eyebrow">Product specification</div>
+                    <div class="spec-table" style="margin-top:14px;" id="product-specs"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="detail-section" style="margin-top:56px;">
+                <div class="section-head">
+                  <div>
+                    <div class="eyebrow">Related products</div>
+                    <h2 class="section-title" style="margin-top:12px; font-size:42px;">Continue exploring the catalogue.</h2>
+                  </div>
+                  <button class="btn btn--ghost" data-page-target="home">Back to homepage</button>
+                </div>
+                <div class="grid-4" id="related-products"></div>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section id="page-where" class="page-block">
+          <section class="section">
+            <div class="container">
+              <div style="max-width:820px;" class="stack">
+                <div class="eyebrow">Where to buy</div>
+                <h1 class="page-title">A dedicated channel page brings more order to the Vietnam buying journey.</h1>
+                <p class="lead">
+                  Instead of scattering outbound links across every module, the Where to Buy page organizes official consumer channels,
+                  partner routes, and corporate purchasing entry points in one calmer destination.
+                </p>
+              </div>
+
+              <div class="channel-grid" style="margin-top:42px;">
+                <div class="channel-card">
+                  <div class="eyebrow">Consumer channel</div>
+                  <h3>Official Shopee Mall</h3>
+                  <div class="subtitle">Primary consumer conversion route</div>
+                  <p>For most fast-moving consumer categories, the site should route users into verified marketplace storefronts rather than forcing checkout into phase 1.</p>
+                  <button class="btn btn--ghost" style="margin-top:8px;">Open channel</button>
+                </div>
+                <div class="channel-card">
+                  <div class="eyebrow">Consumer channel</div>
+                  <h3>TikTok Shop</h3>
+                  <div class="subtitle">Campaign and social-commerce route</div>
+                  <p>Useful for launch products, promotions, and social-driven discovery. Best positioned as a secondary but visible path from product pages.</p>
+                  <button class="btn btn--ghost" style="margin-top:8px;">Open channel</button>
+                </div>
+                <div class="channel-card">
+                  <div class="eyebrow">Consumer channel</div>
+                  <h3>Authorized Resellers</h3>
+                  <div class="subtitle">Offline and partner touchpoints</div>
+                  <p>Supports location-based trust, higher-consideration purchases, and categories where assisted selling or installation may matter.</p>
+                  <button class="btn btn--ghost" style="margin-top:8px;">Find partner</button>
+                </div>
+              </div>
+
+              <div class="reseller-grid">
+                <div class="image-card" style="background:#efe5dc; padding:16px;">
+                  <img src="assets/hero-home.jpg" alt="IRIS retail channel visual" style="height:500px;" />
+                </div>
+                <div class="stack">
+                  <div class="eyebrow">Authorized resellers</div>
+                  <h2 class="section-title">Add partner structure without turning the page into a directory mess.</h2>
+                  <div class="note-stack">
+                    <div>Preferred layout: city or region filters, selected partner cards, and clean contact details.</div>
+                    <div>Good fit for higher-consideration products, assisted selling, or categories that benefit from physical demonstration.</div>
+                    <div>Can scale later into map view, stock status, or channel-specific campaigns once the network is live.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid-2" style="margin-top:56px;">
+                <div class="channel-card" style="padding:28px;">
+                  <div class="eyebrow">For business buyers</div>
+                  <h3 style="font-size:34px;">Need bulk purchase or project quotation?</h3>
+                  <p>Corporate buyers should have a clear route separate from consumer channels. This keeps the information architecture cleaner and prevents mixed-intent confusion.</p>
+                  <button class="btn btn--dark" data-page-target="contact">Contact business team</button>
+                </div>
+                <div class="channel-card" style="padding:28px; background:var(--surface-2);">
+                  <div class="eyebrow">Page role</div>
+                  <h3 style="font-size:34px;">Why this page matters</h3>
+                  <div class="simple-list">
+                    <div>Reduces friction for shoppers who only want the official buying route.</div>
+                    <div>Improves trust by separating official channels from general brand storytelling.</div>
+                    <div>Gives Vietnam room to grow into a fuller retailer and partner network later.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section id="page-contact" class="page-block">
+          <section class="section">
+            <div class="container form-grid">
+              <div class="stack">
+                <div class="eyebrow">B2B inquiry</div>
+                <h1 class="page-title">Request quotation, product catalog, or local business support.</h1>
+                <p class="lead">The inquiry experience should stay formal and simple. Enough fields to qualify demand, but not so many that the form becomes heavy.</p>
+              </div>
+
+              <div class="form-card">
+                <div class="field-grid">
+                  <input class="field" placeholder="Company name" />
+                  <input class="field" placeholder="Contact person" />
+                  <input class="field" placeholder="Email" />
+                  <input class="field" placeholder="Phone number" />
+                  <input class="field wide" placeholder="Industry / business type" />
+                  <select class="select wide">
+                    <option>Interest category</option>
+                    <option>Home Appliance</option>
+                    <option>Kitchen</option>
+                    <option>Healthcare</option>
+                    <option>Storage</option>
+                    <option>LED / Corporate Solution</option>
+                  </select>
+                  <textarea class="textarea wide" placeholder="Tell us your requirement"></textarea>
+                </div>
+                <div class="actions" style="margin-top:18px;">
+                  <button class="btn btn--dark">Submit inquiry</button>
+                  <button class="btn btn--light">Chat on Zalo</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <footer>
+        <div class="container footer-grid">
+          <div>
+            <div class="footer-brand">
+              <img src="assets/logo.png" alt="IRIS logo" />
+              <strong style="margin:0;">IRIS OHYAMA Vietnam</strong>
+            </div>
+          </div>
+          <div class="muted-links">
+            <strong>Pages</strong>
+            <button data-page-target="home">Homepage</button>
+            <button data-page-target="product">Product detail</button>
+            <button data-page-target="where">Where to Buy</button>
+          </div>
+          <div>
+            <strong>Support</strong>
+            <div>Warranty Policy</div>
+            <div>Manual Library</div>
+            <div>FAQ</div>
+            <div>Contact Support</div>
+          </div>
+          <div>
+            <strong>Direction</strong>
+            <div>Soft editorial ecommerce style, quieter premium composition, and a clearer page system for Vietnam.</div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      const products = {
+        "pmms-dc220": {
+          category: "Healthcare",
+          name: "Air Purifier PMMS-DC220",
+          note: "Catalogue-first product page",
+          description:
+            "A quiet, spec-led product detail experience built to support both consumer trust and business inquiry. This page direction uses cleaner spacing, more restrained typography, and a layout that lets product imagery and key information carry the experience.",
+          image: "assets/product-air-purifier.jpg",
+          secondaryImage: "assets/hero-home.jpg",
+          features: [
+            "PM 2.5-focused product communication",
+            "Suitable for home and light commercial contexts",
+            "Clear path to buy or request quotation"
+          ],
+          specs: [
+            ["Category", "Home Appliance / Air Care"],
+            ["Use case", "Home, clinic, office, hospitality room"],
+            ["Primary CTA", "Buy on Shopee"],
+            ["Secondary CTA", "Request quotation / catalog"]
+          ]
+        },
+        "pc-ma3": {
+          category: "Kitchen",
+          name: "Pressure Cooker PC-MA3",
+          note: "Marketplace-ready category",
+          description:
+            "A product page that balances warmth and precision, appropriate for consumer appliances that may later expand into marketplace traffic and local reseller distribution.",
+          image: "assets/product-pressure-cooker.jpg",
+          secondaryImage: "assets/hero-home.jpg",
+          features: [
+            "Hero image led by product photography",
+            "Compact detail layout for mobile browsing",
+            "Supports redirect to official marketplaces"
+          ],
+          specs: [
+            ["Category", "Kitchen Appliance"],
+            ["Use case", "Daily cooking / family home"],
+            ["Primary CTA", "Buy on Shopee"],
+            ["Secondary CTA", "Where to Buy"]
+          ]
+        },
+        circulator: {
+          category: "Home Appliance",
+          name: "Circulator DC Silent",
+          note: "Consumer + project-fit product",
+          description:
+            "A more minimal product detail structure appropriate for airflow and comfort products, with sharper hierarchy and less decorative chrome.",
+          image: "assets/product-circulator.jpg",
+          secondaryImage: "assets/lifestyle-circulator.jpg",
+          features: [
+            "Clear category framing for both B2C and B2B visitors",
+            "Lifestyle image support without clutter",
+            "Tighter copy blocks and restrained calls to action"
+          ],
+          specs: [
+            ["Category", "Home Appliance"],
+            ["Use case", "Bedroom, workspace, hospitality room"],
+            ["Primary CTA", "View resellers"],
+            ["Secondary CTA", "Request quotation"]
+          ]
+        },
+        storage: {
+          category: "Storage",
+          name: "CB BOX CX-3F",
+          note: "Retail and distribution fit",
+          description:
+            "A storage product presentation that benefits from quiet composition, simple spec language, and understated retail cues.",
+          image: "assets/product-storage.png",
+          secondaryImage: "assets/hero-home.jpg",
+          features: [
+            "Editorial product framing rather than hard-sell blocks",
+            "Good fit for retailer and distributor inquiry flow",
+            "Works with clean grid presentation across categories"
+          ],
+          specs: [
+            ["Category", "Storage"],
+            ["Use case", "Home organization / retail line-up"],
+            ["Primary CTA", "Where to Buy"],
+            ["Secondary CTA", "Request trade inquiry"]
+          ]
+        }
+      };
+
+      const relatedOrder = ["pmms-dc220", "pc-ma3", "circulator", "storage"];
+      const pages = ["home", "product", "where", "contact"];
+
+      function showPage(page) {
+        pages.forEach((key) => {
+          document.getElementById(`page-${key}`).classList.toggle("is-active", key === page);
+        });
+
+        document.querySelectorAll(".nav-link").forEach((button) => {
+          button.classList.toggle("is-active", button.dataset.pageTarget === page);
+        });
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderRelated() {
+        const root = document.getElementById("related-products");
+        root.innerHTML = relatedOrder.map((slug) => {
+          const product = products[slug];
+          return `
+            <button class="product-card" data-product="${slug}">
+              <div class="product-card__frame">
+                <div class="product-card__image"><img src="${product.image}" alt="${product.name}" /></div>
+              </div>
+              <div class="product-card__meta">
+                <div class="eyebrow">${product.category}</div>
+                <h3>${product.name}</h3>
+                <p class="body-copy">${product.description}</p>
+              </div>
+            </button>
+          `;
+        }).join("");
+      }
+
+      function openProduct(slug) {
+        const product = products[slug];
+        if (!product) return;
+
+        document.getElementById("crumb-category").textContent = product.category;
+        document.getElementById("crumb-name").textContent = product.name;
+        document.getElementById("product-category").textContent = product.category;
+        document.getElementById("product-name").textContent = product.name;
+        document.getElementById("product-note").textContent = product.note;
+        document.getElementById("product-description").textContent = product.description;
+        document.getElementById("product-main-image").src = product.image;
+        document.getElementById("product-main-image").alt = product.name;
+        document.getElementById("product-secondary-image").src = product.secondaryImage;
+        document.getElementById("product-secondary-image").alt = `${product.name} secondary view`;
+
+        const features = document.getElementById("product-features");
+        features.innerHTML = product.features.map((item) => `<div><i></i><span>${item}</span></div>`).join("");
+
+        const specs = document.getElementById("product-specs");
+        specs.innerHTML = product.specs.map(([label, value]) => `
+          <div class="spec-row">
+            <div class="label">${label}</div>
+            <div>${value}</div>
+          </div>
+        `).join("");
+
+        showPage("product");
+      }
+
+      document.addEventListener("click", (event) => {
+        const pageTarget = event.target.closest("[data-page-target]");
+        if (pageTarget) {
+          showPage(pageTarget.dataset.pageTarget);
+        }
+
+        const productTarget = event.target.closest("[data-product]");
+        if (productTarget) {
+          openProduct(productTarget.dataset.product);
+        }
+      });
+
+      renderRelated();
+    </script>
+  </body>
+</html>
